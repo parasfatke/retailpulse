@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analysis | RetailPulse</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a class="logo" href="index.html">RetailPulse</a>
+      <a href="index.html">Home</a><a href="database.html">Database</a><a href="live.html">Live Database</a><a href="analysis.html">Analysis</a><a href="about.html">Team</a>
+      <button onclick="toggleDark()">Dark mode</button>
+    </nav>
+  </header>
+  <main>
+    <h1>Analysis</h1>
+    <section class="card">
+      <h2>Dataset description</h2>
+      <p><b>Source:</b> UCI Machine Learning Repository, Online Retail dataset.</p>
+      <p><b>Rows and columns:</b> 541,909 rows and 8 columns (531,236 rows after cleaning).</p>
+      <p><b>Columns:</b> InvoiceNo, StockCode, Description, Quantity, InvoiceDate, UnitPrice, CustomerID, Country.</p>
+      <p><b>Cleaning:</b> 5,268 duplicates, 2,512 rows with price 0 or less and 2,893 non-product codes were removed.</p>
+    </section>
+    <h2>Charts and insights</h2>
+    <div class="grid2">
+    <section class="card"><h3>1. Monthly revenue</h3><img src="images/monthly_revenue.png" alt="Monthly revenue line chart"><p class="insight"><b>Insight:</b> Revenue grows from September and peaks in November 2011 (£1.45M). February is the lowest (£0.51M).</p></section>
+    <section class="card"><h3>2. Sales by weekday and hour</h3><img src="images/weekday_hour.png" alt="Revenue by weekday and hour"><p class="insight"><b>Insight:</b> Thursday and Tuesday earn the most. There are no Saturday sales. Most sales happen between 10:00 and 15:00.</p></section>
+    <section class="card"><h3>3. Revenue by country</h3><img src="images/country_revenue.png" alt="Top 10 countries by revenue"><p class="insight"><b>Insight:</b> The United Kingdom gives 85% of the revenue (about £8.73M).</p></section>
+    <section class="card"><h3>4. Countries without the UK</h3><img src="images/country_no_uk.png" alt="Top countries without the UK"><p class="insight"><b>Insight:</b> Netherlands, EIRE, Germany, France and Australia are the biggest export markets.</p></section>
+    <section class="card"><h3>5. Top products</h3><img src="images/top_products.png" alt="Top 10 products"><p class="insight"><b>Insight:</b> REGENCY CAKESTAND 3 TIER earns the most revenue (£174,157).</p></section>
+    <section class="card"><h3>6. Net revenue after cancellations</h3><img src="images/net_revenue.png" alt="Top products by net revenue"><p class="insight"><b>Insight:</b> Two huge orders were cancelled, so always check cancellations before ranking products.</p></section>
+    <section class="card"><h3>7. Top customers</h3><img src="images/top_customers.png" alt="Top 10 customers"><p class="insight"><b>Insight:</b> The top 20% of customers give about 75% of customer revenue.</p></section>
+    <section class="card"><h3>8. Cancelled orders</h3><img src="images/cancelled_by_month.png" alt="Cancelled orders by month"><p class="insight"><b>Insight:</b> 14.75% of invoices were cancelled. November has the most (396).</p></section>
+    </div>
+    <section class="card">
+      <h2>Key findings</h2>
+      <ul>
+        <li>Sales are seasonal: highest in November, lowest in February.</li>
+        <li>The UK gives 85% of the revenue.</li>
+        <li>Customers shop on weekdays between 10:00 and 15:00; there are no Saturday sales.</li>
+        <li>The top 20% of customers give about 75% of the revenue.</li>
+        <li>About 15% of invoices are cancelled.</li>
+      </ul>
+    </section>
+  </main>
+  <footer><p>RetailPulse | Group G13 | MIT Vishwaprayag University, Solapur</p></footer>
+  <script src="js/main.js"></script>
+  
+</body>
+</html>

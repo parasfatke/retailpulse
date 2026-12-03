@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team | RetailPulse</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a class="logo" href="index.html">RetailPulse</a>
+      <a href="index.html">Home</a><a href="database.html">Database</a><a href="live.html">Live Database</a><a href="analysis.html">Analysis</a><a href="about.html">Team</a>
+      <button onclick="toggleDark()">Dark mode</button>
+    </nav>
+  </header>
+  <main>
+    <h1>Team / About</h1>
+    <section class="card"><table><tr><th>Name</th><th>PRN</th><th>What they built</th></tr><tr><td>Uday Bhagat</td><td>SCFU425057</td><td>Add role here</td></tr><tr><td>Rafa Dange</td><td>SCFU425058</td><td>Add role here</td></tr><tr><td>Paras Fatke</td><td>SCFU425098</td><td>Add role here</td></tr><tr><td>Omar Attar</td><td>SCFU425067</td><td>Add role here</td></tr></table></section>
+    <section class="card">
+      <h2>Feedback form</h2>
+      <form onsubmit="return checkForm()">
+        <p><label>Name:<br><input id="name" type="text"></label></p>
+        <p><label>Email:<br><input id="email" type="text"></label></p>
+        <p><label>Message:<br><textarea id="message" rows="3"></textarea></label></p>
+        <button type="submit">Send</button>
+      </form>
+      <p id="result"></p>
+    </section>
+  </main>
+  <footer><p>RetailPulse | Group G13 | MIT Vishwaprayag University, Solapur</p></footer>
+  <script src="js/main.js"></script>
+  
+</body>
+</html>

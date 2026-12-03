@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live Database | RetailPulse</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a class="logo" href="index.html">RetailPulse</a>
+      <a href="index.html">Home</a><a href="database.html">Database</a><a href="live.html">Live Database</a><a href="analysis.html">Analysis</a><a href="about.html">Team</a>
+      <button onclick="toggleDark()">Dark mode</button>
+    </nav>
+  </header>
+  <main>
+    <h1>Live Database</h1>
+    <p>This page uses <b>fetch()</b> to talk to the Flask backend, which reads the real MySQL database.</p>
+    <p><b>Status:</b> <span id="status">Checking...</span></p>
+    <section class="card">
+      <h2>1. Live row counts</h2>
+      <button onclick="loadStats()">Refresh</button>
+      <div id="stats"></div>
+    </section>
+    <section class="card">
+      <h2>2. Run a SELECT query</h2>
+      <textarea id="sql" rows="4" cols="70">SELECT * FROM country LIMIT 10</textarea><br><br>
+      <button onclick="runSql()">Run query</button>
+      <div id="output"></div>
+    </section>
+  </main>
+  <footer><p>RetailPulse | Group G13 | MIT Vishwaprayag University, Solapur</p></footer>
+  <script src="js/main.js"></script>
+  <script src="js/live.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Database | RetailPulse</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a class="logo" href="index.html">RetailPulse</a>
+      <a href="index.html">Home</a><a href="database.html">Database</a><a href="live.html">Live Database</a><a href="analysis.html">Analysis</a><a href="about.html">Team</a>
+      <button onclick="toggleDark()">Dark mode</button>
+    </nav>
+  </header>
+  <main>
+    <h1>Database</h1>
+    <h2>1. ER diagram</h2>
+    <section class="card"><img src="images/ER_Diagram.png" alt="ER diagram of RetailPulse">
+      <p>COUNTRY 1:N CUSTOMER, COUNTRY 1:N INVOICE, CUSTOMER 1:N INVOICE (partial: guest orders), INVOICE 1:N INVOICE_ITEM, PRODUCT 1:N INVOICE_ITEM.</p></section>
+    <h2>2. Relational schema</h2>
+    <section class="card"><img src="images/Relational_Schema.png" alt="Relational schema with keys and constraints"><table><tr><th>Table</th><th>Primary key</th><th>Foreign keys</th><th>Rows</th></tr><tr><td>country</td><td>country_id</td><td>-</td><td>38</td></tr><tr><td>customer</td><td>customer_id</td><td>country_id</td><td>4,362</td></tr><tr><td>product</td><td>product_id</td><td>-</td><td>3,817</td></tr><tr><td>invoice</td><td>invoice_id</td><td>customer_id (can be NULL), country_id</td><td>23,195</td></tr><tr><td>invoice_item</td><td>invoice_item_id</td><td>invoice_id, product_id</td><td>531,236</td></tr></table></section>
+    <h2>3. Normalisation</h2>
+    <section class="card">
+      <p><b>Candidate key:</b> {InvoiceNo, LineNo}</p>
+      <p><b>1NF:</b> every value is atomic and every row is unique (5,268 duplicates removed).</p>
+      <p><b>2NF:</b> invoice details depend only on InvoiceNo, so we made a separate INVOICE table.</p>
+      <p><b>3NF:</b> product description depends on StockCode, so we made PRODUCT. Home country depends on CustomerID, so we made CUSTOMER.</p>
+      <p><b>BCNF:</b> in every table each determinant is a key, so the design is in BCNF.</p>
+      <p><b>Constraints:</b> PRIMARY KEY, FOREIGN KEY, NOT NULL, UNIQUE, CHECK (quantity &lt;&gt; 0, unit_price &gt; 0) and DEFAULT.</p></section>
+    <h2>4. Sample data</h2>
+    <section class="card"><button onclick="showTab('t-country')">country</button> <button onclick="showTab('t-customer')">customer</button> <button onclick="showTab('t-product')">product</button> <button onclick="showTab('t-invoice')">invoice</button> <button onclick="showTab('t-invoice_item')">invoice_item</button> 
+      <p>Search in the table: <input id="search" onkeyup="searchTable('search','tbl-product')" placeholder="type here (product table)"></p>
+      <div id="t-country" class="tab"><div class="scroll"><table id="tbl-country"><tr><th>country_id</th><th>country_name</th></tr><tr><td>1</td><td>Australia</td></tr><tr><td>2</td><td>Austria</td></tr><tr><td>3</td><td>Bahrain</td></tr><tr><td>4</td><td>Belgium</td></tr><tr><td>5</td><td>Brazil</td></tr><tr><td>6</td><td>Canada</td></tr><tr><td>7</td><td>Channel Islands</td></tr><tr><td>8</td><td>Cyprus</td></tr></table></div></div><div id="t-customer" class="tab hidden"><div class="scroll"><table id="tbl-customer"><tr><th>customer_id</th><th>country_id</th></tr><tr><td>12346</td><td>37</td></tr><tr><td>12347</td><td>18</td></tr><tr><td>12348</td><td>13</td></tr><tr><td>12349</td><td>20</td></tr><tr><td>12350</td><td>26</td></tr><tr><td>12352</td><td>26</td></tr><tr><td>12353</td><td>3</td></tr><tr><td>12354</td><td>32</td></tr></table></div></div><div id="t-product" class="tab hidden"><div class="scroll"><table id="tbl-product"><tr><th>product_id</th><th>stock_code</th><th>description</th></tr><tr><td>1</td><td>10002</td><td>INFLATABLE POLITICAL GLOBE</td></tr><tr><td>2</td><td>10080</td><td>GROOVY CACTUS INFLATABLE</td></tr><tr><td>3</td><td>10120</td><td>DOGGY RUBBER</td></tr><tr><td>4</td><td>10123C</td><td>HEARTS WRAPPING TAPE</td></tr><tr><td>5</td><td>10124A</td><td>SPOTS ON RED BOOKCOVER TAPE</td></tr><tr><td>6</td><td>10124G</td><td>ARMY CAMO BOOKCOVER TAPE</td></tr><tr><td>7</td><td>10125</td><td>MINI FUNKY DESIGN TAPES</td></tr><tr><td>8</td><td>10133</td><td>COLOURING PENCILS BROWN TUBE</td></tr></table></div></div><div id="t-invoice" class="tab hidden"><div class="scroll"><table id="tbl-invoice"><tr><th>invoice_id</th><th>invoice_no</th><th>customer_id</th><th>country_id</th><th>invoice_date</th><th>is_cancelled</th></tr><tr><td>1</td><td>536365</td><td>17850</td><td>37</td><td>2010-12-01 08:26:00</td><td>0</td></tr><tr><td>2</td><td>536366</td><td>17850</td><td>37</td><td>2010-12-01 08:28:00</td><td>0</td></tr><tr><td>3</td><td>536367</td><td>13047</td><td>37</td><td>2010-12-01 08:34:00</td><td>0</td></tr><tr><td>4</td><td>536368</td><td>13047</td><td>37</td><td>2010-12-01 08:34:00</td><td>0</td></tr><tr><td>5</td><td>536369</td><td>13047</td><td>37</td><td>2010-12-01 08:35:00</td><td>0</td></tr><tr><td>6</td><td>536370</td><td>12583</td><td>14</td><td>2010-12-01 08:45:00</td><td>0</td></tr><tr><td>7</td><td>536371</td><td>13748</td><td>37</td><td>2010-12-01 09:00:00</td><td>0</td></tr><tr><td>8</td><td>536372</td><td>17850</td><td>37</td><td>2010-12-01 09:01:00</td><td>0</td></tr></table></div></div><div id="t-invoice_item" class="tab hidden"><div class="scroll"><table id="tbl-invoice_item"><tr><th>invoice_item_id</th><th>invoice_id</th><th>line_no</th><th>product_id</th><th>quantity</th><th>unit_price</th></tr><tr><td>1</td><td>1</td><td>1</td><td>3324</td><td>6</td><td>2.55</td></tr><tr><td>2</td><td>1</td><td>2</td><td>2715</td><td>6</td><td>3.39</td></tr><tr><td>3</td><td>1</td><td>3</td><td>2923</td><td>8</td><td>2.75</td></tr><tr><td>4</td><td>1</td><td>4</td><td>2870</td><td>6</td><td>3.39</td></tr><tr><td>5</td><td>1</td><td>5</td><td>2869</td><td>6</td><td>3.39</td></tr><tr><td>6</td><td>1</td><td>6</td><td>1623</td><td>2</td><td>7.65</td></tr><tr><td>7</td><td>1</td><td>7</td><td>770</td><td>6</td><td>4.25</td></tr><tr><td>8</td><td>2</td><td>1</td><td>1508</td><td>6</td><td>1.85</td></tr></table></div></div></section>
+    <h2>5. SQL queries with output</h2>
+    <section class="card">
+      <h3>Q1. Row count of every table</h3>
+      <pre>SELECT &#x27;country&#x27; AS table_name, COUNT(*) AS total_rows FROM country
+UNION ALL SELECT &#x27;customer&#x27;, COUNT(*) FROM customer
+UNION ALL SELECT &#x27;product&#x27;, COUNT(*) FROM product
+UNION ALL SELECT &#x27;invoice&#x27;, COUNT(*) FROM invoice
+UNION ALL SELECT &#x27;invoice_item&#x27;, COUNT(*) FROM invoice_item</pre>
+      <button onclick="toggleOutput('out-q1')">Show / Hide output</button>
+      <div id="out-q1" class="hidden"><div class="scroll"><table id=""><tr><th>t</th><th>count(*)</th></tr><tr><td>country</td><td>38</td></tr><tr><td>customer</td><td>4362</td></tr><tr><td>product</td><td>3817</td></tr><tr><td>invoice</td><td>23195</td></tr><tr><td>invoice_item</td><td>531236</td></tr></table></div></div>
+    </section>
+    <section class="card">
+      <h3>Q2. Total revenue of normal orders</h3>
+      <pre>SELECT ROUND(SUM(ii.quantity * ii.unit_price), 2) AS total_revenue
+FROM invoice i JOIN invoice_item ii ON ii.invoice_id = i.invoice_id
+WHERE i.is_cancelled = 0</pre>
+      <button onclick="toggleOutput('out-q2')">Show / Hide output</button>
+      <div id="out-q2" class="hidden"><div class="scroll"><table id=""><tr><th>total_revenue</th></tr><tr><td>10,247,905.13</td></tr></table></div></div>
+    </section>
+    <section class="card">
+      <h3>Q3. Top 10 countries by revenue</h3>
+      <pre>SELECT c.country_name, ROUND(SUM(ii.quantity * ii.unit_price), 2) AS revenue
+FROM invoice i
+JOIN country c ON c.country_id = i.country_id
+JOIN invoice_item ii ON ii.invoice_id = i.invoice_id
+WHERE i.is_cancelled = 0
+GROUP BY c.country_name
+ORDER BY revenue DESC
+LIMIT 10</pre>
+      <button onclick="toggleOutput('out-q3')">Show / Hide output</button>
+      <div id="out-q3" class="hidden"><div class="scroll"><table id=""><tr><th>country_name</th><th>revenue</th></tr><tr><td>United Kingdom</td><td>8,725,129.48</td></tr><tr><td>Netherlands</td><td>283,889.34</td></tr><tr><td>EIRE</td><td>270,850.86</td></tr><tr><td>Germany</td><td>205,381.15</td></tr><tr><td>France</td><td>184,493.00</td></tr><tr><td>Australia</td><td>138,103.81</td></tr><tr><td>Spain</td><td>55,706.56</td></tr><tr><td>Switzerland</td><td>53,065.60</td></tr><tr><td>Japan</td><td>37,416.37</td></tr><tr><td>Belgium</td><td>36,927.34</td></tr></table></div></div>
+    </section>
+    <section class="card">
+      <h3>Q4. Customers who spent more than 5000 (top 20)</h3>
+      <pre>SELECT i.customer_id, ROUND(SUM(ii.quantity * ii.unit_price), 2) AS total_spent
+FROM invoice i JOIN invoice_item ii ON ii.invoice_id = i.invoice_id
+WHERE i.is_cancelled = 0 AND i.customer_id IS NOT NULL
+GROUP BY i.customer_id
+HAVING total_spent &gt; 5000
+ORDER BY total_spent DESC
+LIMIT 10</pre>
+      <button onclick="toggleOutput('out-q4')">Show / Hide output</button>
+      <div id="out-q4" class="hidden"><div class="scroll"><table id=""><tr><th>customer_id</th><th>total_spent</th></tr><tr><td>14646</td><td>279,138.02</td></tr><tr><td>18102</td><td>259,657.30</td></tr><tr><td>17450</td><td>194,390.79</td></tr><tr><td>16446</td><td>168,472.50</td></tr><tr><td>14911</td><td>136,161.83</td></tr><tr><td>12415</td><td>124,564.53</td></tr><tr><td>14156</td><td>116,560.08</td></tr><tr><td>17511</td><td>91,062.38</td></tr><tr><td>12346</td><td>77,183.60</td></tr><tr><td>16029</td><td>72,708.09</td></tr></table></div></div>
+    </section>
+    <section class="card">
+      <h3>Q5. Invoices above the average invoice value</h3>
+      <pre>SELECT t.invoice_no, t.invoice_value
+FROM (SELECT i.invoice_no, SUM(ii.quantity * ii.unit_price) AS invoice_value
+      FROM invoice i JOIN invoice_item ii ON ii.invoice_id = i.invoice_id
+      WHERE i.is_cancelled = 0 GROUP BY i.invoice_no) t
+WHERE t.invoice_value &gt; (SELECT AVG(v.s) FROM (
+      SELECT SUM(ii2.quantity * ii2.unit_price) AS s
+      FROM invoice i2 JOIN invoice_item ii2 ON ii2.invoice_id = i2.invoice_id
+      WHERE i2.is_cancelled = 0 GROUP BY i2.invoice_no) v)
+ORDER BY t.invoice_value DESC
+LIMIT 10</pre>
+      <button onclick="toggleOutput('out-q5')">Show / Hide output</button>
+      <div id="out-q5" class="hidden"><div class="scroll"><table id=""><tr><th>invoice_no</th><th>invoice_value</th></tr><tr><td>581483</td><td>168,469.60</td></tr><tr><td>541431</td><td>77,183.60</td></tr><tr><td>574941</td><td>52,940.94</td></tr><tr><td>576365</td><td>50,653.91</td></tr><tr><td>556444</td><td>38,970.00</td></tr><tr><td>567423</td><td>31,698.16</td></tr><tr><td>556917</td><td>22,775.93</td></tr><tr><td>572209</td><td>22,206.00</td></tr><tr><td>567381</td><td>22,104.80</td></tr><tr><td>563614</td><td>21,880.44</td></tr></table></div></div>
+    </section>
+    <section class="card">
+      <h3>Q6. Guest orders (customer_id IS NULL)</h3>
+      <pre>SELECT COUNT(*) AS guest_invoices FROM invoice WHERE customer_id IS NULL</pre>
+      <button onclick="toggleOutput('out-q6')">Show / Hide output</button>
+      <div id="out-q6" class="hidden"><div class="scroll"><table id=""><tr><th>guest_invoices</th></tr><tr><td>1410</td></tr></table></div></div>
+    </section>
+    <section class="card">
+      <h3>Q7. Cancelled invoices per country</h3>
+      <pre>SELECT c.country_name, COUNT(*) AS cancelled_invoices
+FROM invoice i JOIN country c ON c.country_id = i.country_id
+WHERE i.is_cancelled = 1
+GROUP BY c.country_name
+ORDER BY cancelled_invoices DESC
+LIMIT 10</pre>
+      <button onclick="toggleOutput('out-q7')">Show / Hide output</button>
+      <div id="out-q7" class="hidden"><div class="scroll"><table id=""><tr><th>country_name</th><th>cancelled_invoices</th></tr><tr><td>United Kingdom</td><td>3029</td></tr><tr><td>Germany</td><td>135</td></tr><tr><td>EIRE</td><td>65</td></tr><tr><td>France</td><td>59</td></tr><tr><td>Belgium</td><td>19</td></tr><tr><td>Switzerland</td><td>18</td></tr><tr><td>Italy</td><td>14</td></tr><tr><td>Spain</td><td>12</td></tr><tr><td>Australia</td><td>11</td></tr><tr><td>Sweden</td><td>8</td></tr></table></div></div>
+    </section>
+    <section class="card">
+      <h3>Q8. Products that were never sold (LEFT JOIN)</h3>
+      <pre>SELECT p.stock_code, p.description
+FROM product p
+LEFT JOIN invoice_item ii ON ii.product_id = p.product_id
+WHERE ii.invoice_item_id IS NULL</pre>
+      <button onclick="toggleOutput('out-q8')">Show / Hide output</button>
+      <div id="out-q8" class="hidden"><p>Empty set (0 rows): every product was sold at least once.</p></div>
+    </section>
+    <section class="card">
+      <h3>Q9. Top 10 products by units sold</h3>
+      <pre>SELECT p.description, SUM(ii.quantity) AS units_sold
+FROM invoice_item ii
+JOIN product p ON p.product_id = ii.product_id
+JOIN invoice i ON i.invoice_id = ii.invoice_id
+WHERE i.is_cancelled = 0
+GROUP BY p.product_id, p.description
+ORDER BY units_sold DESC
+LIMIT 10</pre>
+      <button onclick="toggleOutput('out-q9')">Show / Hide output</button>
+      <div id="out-q9" class="hidden"><div class="scroll"><table id=""><tr><th>description</th><th>units_sold</th></tr><tr><td>PAPER CRAFT , LITTLE BIRDIE</td><td>80995</td></tr><tr><td>MEDIUM CERAMIC TOP STORAGE JAR</td><td>78033</td></tr><tr><td>POPCORN HOLDER</td><td>56898</td></tr><tr><td>WORLD WAR 2 GLIDERS ASSTD DESIGNS</td><td>54951</td></tr><tr><td>JUMBO BAG RED RETROSPOT</td><td>48371</td></tr><tr><td>WHITE HANGING HEART T-LIGHT HOLDER</td><td>37933</td></tr><tr><td>PACK OF 72 RETROSPOT CAKE CASES</td><td>36396</td></tr><tr><td>ASSORTED COLOUR BIRD ORNAMENT</td><td>36362</td></tr><tr><td>RABBIT NIGHT LIGHT</td><td>30739</td></tr><tr><td>MINI PAINT SET VINTAGE</td><td>26633</td></tr></table></div></div>
+    </section>
+    <section class="card">
+      <h3>Q10. Top 5 invoices from the VIEW v_invoice_total</h3>
+      <pre>SELECT * FROM v_invoice_total ORDER BY invoice_value DESC LIMIT 5</pre>
+      <button onclick="toggleOutput('out-q10')">Show / Hide output</button>
+      <div id="out-q10" class="hidden"><div class="scroll"><table id=""><tr><th>invoice_id</th><th>invoice_no</th><th>invoice_date</th><th>customer_id</th><th>is_cancelled</th><th>invoice_value</th></tr><tr><td>23156</td><td>581483</td><td>2011-12-09 09:15:00</td><td>16446</td><td>0</td><td>168,469.60</td></tr><tr><td>2521</td><td>541431</td><td>2011-01-18 10:01:00</td><td>12346</td><td>0</td><td>77,183.60</td></tr><tr><td>19736</td><td>574941</td><td>2011-11-07 17:42:00</td><td>NULL</td><td>0</td><td>52,940.94</td></tr><tr><td>20498</td><td>576365</td><td>2011-11-14 17:55:00</td><td>NULL</td><td>0</td><td>50,653.91</td></tr><tr><td>10246</td><td>556444</td><td>2011-06-10 15:28:00</td><td>15098</td><td>0</td><td>38,970.00</td></tr></table></div></div>
+    </section>
+
+  </main>
+  <footer><p>RetailPulse | Group G13 | MIT Vishwaprayag University, Solapur</p></footer>
+  <script src="js/main.js"></script>
+  
+</body>
+</html>
