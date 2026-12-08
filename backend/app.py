@@ -5,7 +5,7 @@ import mysql.connector
 app = Flask(__name__)
 
 # EDIT: your MySQL details
-config = {"host": "localhost", "user": "root", "password": "Shizo@123", "database": "retailpulse"}
+config = {"host": "localhost", "user": "root", "password": "YOUR_MYSQL_PASSWORD", "database": "retailpulse"}
 
 
 def run_query(sql):
